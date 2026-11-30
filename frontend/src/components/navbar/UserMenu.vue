@@ -36,19 +36,18 @@ async function handleLogout(){
         <img :src="user.photo" alt="">
       </div>
     </div>
-    <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-lg">
-      <li>
-    <!--<RouterLink @click="closeMenu()" :to="{name: 'user-space-index', params:{user_id: user.id}}">-->
-        <div class="flex items-center gap-3 cursor-default">
+    <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-48 p-2 shadow-lg">
+      <li v-if="user.id">
+        <RouterLink @click="closeMenu()" :to="{name: 'user-space-index', params:{user_id: user.id}}">
           <div class="avatar">
             <div class="w-10 rounded-full">
               <img :src="user.photo" alt="">
             </div>
           </div>
-          <span class="text-base font-bold line-clamp-1">{{ user.username }}</span>
-        </div>
+          <span class="text-base font-bold line-clamp-1 break-all">{{ user.username }}</span>
+        </RouterLink>
       </li>
-      <li>
+      <li v-if="user.id">
         <RouterLink @click="closeMenu()" :to="{name: 'user-space-index', params:{user_id: user.id}}" class="text-sm font-bold py-3">
           <UserSpaceIndex />
           个人空间
