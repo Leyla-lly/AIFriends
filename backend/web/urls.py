@@ -6,6 +6,10 @@ from web.views.user.account.logout import LogoutView
 from web.views.user.account.refresh_token import RefreshTokenView
 from web.views.user.account.register import RegisterView
 from web.views.user.profile.update import UpdateProfileView
+from web.views.views.character.create import CreateCharacterView
+from web.views.views.character.get_single import GetSingleCharacterView
+from web.views.views.character.remove import RemoveCharacterView
+from web.views.views.character.update import UpdateCharacterView
 
 urlpatterns = [
     path('api/user/account/login/',LoginView.as_view()),
@@ -14,6 +18,10 @@ urlpatterns = [
     path('api/user/account/refresh_token/',RefreshTokenView.as_view()),
     path('api/user/account/get_user_info/',GetUserInfoView.as_view()),
     path('api/user/profile/update/',UpdateProfileView.as_view()),
+    path('api/create/character/create/',CreateCharacterView.as_view()),
+    path('api/create/character/update/',UpdateCharacterView.as_view()),
+    path('api/create/character/remove/',RemoveCharacterView.as_view()),
+    path('api/create/character/get_single/',GetSingleCharacterView.as_view()),
     path('',index),
 
     re_path(r'^(?!media/|static/|assets/).*$', index)
