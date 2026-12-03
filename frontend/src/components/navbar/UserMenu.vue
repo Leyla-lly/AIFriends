@@ -24,7 +24,6 @@ async function handleLogout(){
       })
     }
   }catch(err){
-    console.log(err)
   }
 }
 </script>
@@ -38,30 +37,33 @@ async function handleLogout(){
     </div>
     <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-48 p-2 shadow-lg">
       <li v-if="user.id">
-        <RouterLink @click="closeMenu()" :to="{name: 'user-space-index', params:{user_id: user.id}}">
+        <div class="flex items-center gap-3 px-3 py-2">
           <div class="avatar">
             <div class="w-10 rounded-full">
               <img :src="user.photo" alt="">
             </div>
           </div>
-          <span class="text-base font-bold line-clamp-1 break-all">{{ user.username }}</span>
-        </RouterLink>
+
+          <span class="text-base font-bold line-clamp-1 break-all">
+            {{ user.username }}
+          </span>
+        </div>
       </li>
-      <li v-if="user.id">
-        <RouterLink @click="closeMenu()" :to="{name: 'user-space-index', params:{user_id: user.id}}" class="text-sm font-bold py-3">
+      <li>
+        <RouterLink @click="closeMenu" :to="{name: 'user-space-index', params:{user_id: user.id}}" class="text-sm font-bold py-3">
           <UserSpaceIndex />
           个人空间
         </RouterLink>
       </li>
       <li>
-        <RouterLink @click="closeMenu()" :to="{name: 'user-profile-index'}" class="text-sm font-bold py-3">
+        <RouterLink @click="closeMenu" :to="{name: 'user-profile-index'}" class="text-sm font-bold py-3">
           <UserProfileIcon />
           编辑资料
         </RouterLink>
       </li>
       <li></li>
       <li>
-        <a @click="handleLogout()" class="text-sm font-bold py-3">
+        <a @click="handleLogout" class="text-sm font-bold py-3">
           <UserLogoutIcon />
           退出登录
         </a>
