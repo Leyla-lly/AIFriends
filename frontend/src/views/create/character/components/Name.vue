@@ -1,10 +1,10 @@
 <script setup>
 import {ref, watch} from "vue";
 
-const props = defineProps(['Name'])
-const myName = ref(props.Name)
+const props = defineProps(['name'])
+const myName = ref(props.name)
 
-watch(() => props.Name,newVal => {
+watch(() => props.name,newVal => {
   myName.value = newVal
 })
 
