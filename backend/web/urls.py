@@ -6,10 +6,10 @@ from web.views.user.account.logout import LogoutView
 from web.views.user.account.refresh_token import RefreshTokenView
 from web.views.user.account.register import RegisterView
 from web.views.user.profile.update import UpdateProfileView
-from web.views.views.character.create import CreateCharacterView
-from web.views.views.character.get_single import GetSingleCharacterView
-from web.views.views.character.remove import RemoveCharacterView
-from web.views.views.character.update import UpdateCharacterView
+from web.views.create.character.create import CreateCharacterView
+from web.views.create.character.get_single import GetSingleCharacterView
+from web.views.create.character.remove import RemoveCharacterView
+from web.views.create.character.update import UpdateCharacterView
 
 urlpatterns = [
     path('api/user/account/login/',LoginView.as_view()),
