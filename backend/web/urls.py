@@ -1,4 +1,7 @@
 from web.views.create.character.get_list import GetListCharacterView
+from web.views.friend.get_list import GetListFriendView
+from web.views.friend.get_or_create import GetOrCreateFriendView
+from web.views.friend.remove import RemoveFriendView
 from web.views.homepage.index import HomepageIndexView
 from web.views.user.account.get_user_info import GetUserInfoView
 from web.views.user.account.login import LoginView
@@ -27,6 +30,9 @@ urlpatterns = [
     path('api/create/character/get_list/',GetListCharacterView.as_view()),
 
     path('api/homepage/index/',HomepageIndexView.as_view()),
+    path('api/friend/get_or_create/',GetOrCreateFriendView.as_view()),
+    path('api/friend/remove/',RemoveFriendView.as_view()),
+    path('api/friend/get_list/',GetListFriendView.as_view()),
     path('',index),
 
     re_path(r'^(?!media/|static/|assets/).*$', index)
