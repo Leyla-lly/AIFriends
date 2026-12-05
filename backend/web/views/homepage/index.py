@@ -27,7 +27,7 @@ class HomepageIndexView(APIView):
                     'photo': character.photo.url,
                     'background_image': character.background_image.url,
                     'author': {
-                        'user_id': author.id,
+                        'user_id': author.user_id,
                         'username': author.user.username,
                         'photo': author.photo.url,
                     }

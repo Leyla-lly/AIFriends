@@ -14,7 +14,7 @@ class LoginView(APIView):
             password = request.data.get('password').strip()
             if not username or not password:
                 return Response({
-                    'status': '用户名和密码不能为空',
+                    'result': '用户名和密码不能为空',
                 })
             user = authenticate(username=username, password=password)
             if user:  # 用户名密码正确

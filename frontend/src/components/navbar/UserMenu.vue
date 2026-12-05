@@ -49,7 +49,7 @@ async function handleLogout(){
           </span>
         </div>
       </li>
-      <li>
+      <li v-if="user.id">
         <RouterLink @click="closeMenu" :to="{name: 'user-space-index', params:{user_id: user.id}}" class="text-sm font-bold py-3">
           <UserSpaceIndex />
           个人空间

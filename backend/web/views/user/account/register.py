@@ -41,5 +41,5 @@ class RegisterView(APIView):
             return response
         except:
             return Response({
-                'status': '系统异常，请稍后重试',
+                'result': '系统异常，请稍后重试',
             })
