@@ -1,7 +1,7 @@
 <script setup>
 import {nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch} from "vue";
 import api from "@/js/http/api.js";
-import Character from "@/components/character/character.vue";
+import Character from "@/components/character/Character.vue";
 import {useRoute} from "vue-router";
 
 const characters = ref([])

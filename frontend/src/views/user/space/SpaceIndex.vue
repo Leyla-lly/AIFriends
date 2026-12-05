@@ -3,7 +3,7 @@ import UserInfoField from "@/views/user/space/components/UserInfoField.vue";
 import {nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef} from "vue";
 import api from "@/js/http/api.js";
 import {useRoute} from "vue-router";
-import Character from "@/components/character/character.vue";
+import Character from "@/components/character/Character.vue";
 
 const userProfile = ref(null)
 const characters = ref([])
