@@ -3,7 +3,6 @@ from typing import TypedDict, Sequence
 
 from langchain_core.messages import BaseMessage
 from langchain_openai import ChatOpenAI
-from langgraph import graph
 from langgraph.constants import START, END
 from langgraph.graph import add_messages, StateGraph
 from typing_extensions import Annotated
@@ -17,6 +16,7 @@ class ChatGraph:
             openai_api_key=os.getenv('API_KEY'),
             openai_api_base=os.getenv('API_BASE'),
             streaming=True,  # 流式输出
+            extra_body={"enable_thinking": False},
             model_kwargs = {
                 "stream_options": {
                     "include_usage": True,  # 输出token消耗数量

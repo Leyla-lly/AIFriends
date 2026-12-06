@@ -1,9 +1,11 @@
 <script setup>
 import {useUserStore} from "@/stores/user.js";
+import MarkdownIt from 'markdown-it'
 
 defineProps(['message', 'character'])
 
 const user = useUserStore()
+const md = new MarkdownIt({ html: false, breaks: true })
 </script>
 
 <template>
@@ -14,7 +16,7 @@ const user = useUserStore()
           <img :src="character.photo" alt="">
         </div>
       </div>
-      <div class="chat-bubble glass-bubble whitespace-pre-wrap">{{ message.content.replace(/\*\*/g, '')  }}</div>
+      <div class="chat-bubble glass-bubble markdown-body" v-html="md.render(message.content)"></div>
     </div>
     <div v-else class="chat chat-end">
       <div class="chat-image avatar">
@@ -22,7 +24,7 @@ const user = useUserStore()
           <img :src="user.photo" alt="">
         </div>
       </div>
-      <div class="chat-bubble glass-bubble whitespace-pre-wrap">{{ message.content.replace(/\*\*/g, '')  }}</div>
+      <div class="chat-bubble glass-bubble whitespace-pre-wrap">{{ message.content  }}</div>
     </div>
   </div>
 </template>
@@ -57,5 +59,23 @@ const user = useUserStore()
   background: rgb(197 224 255 / 60%);
   border-color: rgb(230 242 255 / 75%);
   color: #182d46;
+}
+
+.chat-bubble.glass-bubble.markdown-body {
+  white-space: normal;
+}
+
+.markdown-body :deep(pre) {
+  white-space: pre-wrap;
+}
+
+.markdown-body :deep(ul) {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.markdown-body :deep(ol) {
+  list-style: decimal;
+  padding-left: 1.25rem;
 }
 </style>
