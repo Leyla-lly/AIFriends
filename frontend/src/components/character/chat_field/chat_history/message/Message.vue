@@ -56,9 +56,7 @@ const md = new MarkdownIt({ html: false, breaks: true })
 
 /* 右边：我发的消息 */
 .chat-end .chat-bubble.glass-bubble {
-  background: rgb(197 224 255 / 60%);
-  border-color: rgb(230 242 255 / 75%);
-  color: #182d46;
+  background: rgb(255 250 244 / 55%);
 }
 
 .chat-bubble.glass-bubble.markdown-body {
