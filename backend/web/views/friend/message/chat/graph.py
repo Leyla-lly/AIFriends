@@ -1,5 +1,4 @@
 import os
-from pprint import pprint
 
 import lancedb
 
@@ -59,7 +58,6 @@ class ChatGraph:
             messages: Annotated[Sequence[BaseMessage], add_messages]
 
         def modal_call(state: AgentState) -> AgentState:
-            pprint(state['messages'])
             res = llm.invoke(state['messages'])
             return {'messages': [res]}
 

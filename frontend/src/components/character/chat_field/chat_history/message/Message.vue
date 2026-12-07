@@ -16,7 +16,7 @@ const md = new MarkdownIt({ html: false, breaks: true })
           <img :src="character.photo" alt="">
         </div>
       </div>
-      <div class="chat-bubble glass-bubble markdown-body" v-html="md.render(message.content)"></div>
+      <div class="chat-bubble glass-bubble markdown-body break-all" v-html="md.render(message.content)"></div>
     </div>
     <div v-else class="chat chat-end">
       <div class="chat-image avatar">
@@ -24,7 +24,7 @@ const md = new MarkdownIt({ html: false, breaks: true })
           <img :src="user.photo" alt="">
         </div>
       </div>
-      <div class="chat-bubble glass-bubble whitespace-pre-wrap">{{ message.content  }}</div>
+      <div class="chat-bubble glass-bubble whitespace-pre-wrap break-all">{{ message.content  }}</div>
     </div>
   </div>
 </template>
