@@ -9,7 +9,6 @@ from queue import Queue
 import websockets
 from django.http import StreamingHttpResponse
 from langchain_core.messages import HumanMessage, BaseMessageChunk, SystemMessage, AIMessage
-from pydantic_settings.sources.providers.nested_secrets import first_not_none
 
 from rest_framework.renderers import BaseRenderer
 from rest_framework.views import APIView
@@ -78,6 +77,7 @@ class MessageChatView(APIView):
             content_type="text/event-stream",
         )
         response['Cache-Control'] = 'no-cache'
+        response['X-Accel-Buffering'] = 'no'
         return response
 
     async def tts_sender(self,app,inputs,mq,ws,task_id):
@@ -114,7 +114,7 @@ class MessageChatView(APIView):
         async for msg in ws:
             if isinstance(msg, bytes):
                 audio = base64.b64encode(msg).decode('utf-8')
-                mq.put_nowait({'content': audio})
+                mq.put_nowait({'audio': audio})
             else:
                 data = json.loads(msg)
                 event = data['header']['event']
@@ -132,7 +132,7 @@ class MessageChatView(APIView):
             await ws.send(json.dumps({
                 "header": {
                     "action": "run-task",
-                    "task_id": task_id,
+                    "task_id": task_id,  # 随机uuid
                     "streaming": "duplex"
                 },
                 "payload": {
@@ -142,16 +142,15 @@ class MessageChatView(APIView):
                     "model": "cosyvoice-v3-flash",
                     "parameters": {
                         "text_type": "PlainText",
-                        "voice": "longanyang",
-                        "format": "mp3",
-                        "sample_rate": 22050,
-                        "volume": 50,
-                        "rate": 1.25,
-                        "pitch": 1,
-                        # 如果enable_ssml设为True，只允许发送一次continue-task事件，否则会报错“Text request limit violated, expected 1.”
-                        "enable_ssml": False
+                        "voice": "longanhuan",  # 音色
+                        "format": "mp3",  # 音频格式
+                        "sample_rate": 22050,  # 采样率
+                        "volume": 50,  # 音量
+                        "rate": 1.25,  # 语速
+                        "pitch": 1  # 音调
                     },
-                    "input": {}
+                    "input": {  # input不能省去，不然会报错
+                    }
                 }
             }))
             async for msg in ws:
@@ -180,7 +179,6 @@ class MessageChatView(APIView):
             msg = mq.get()
             if not msg:
                 break
-            print(msg)
             if msg.get('content',None):
                 final_output += msg['content']
                 yield f"data: {json.dumps({'content': msg['content']}, ensure_ascii=False)}\n\n"
