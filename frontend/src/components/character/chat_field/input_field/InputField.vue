@@ -66,6 +66,7 @@ function handleStop() {
 
 defineExpose({
   focus,
+  close,
 })
 </script>
 
